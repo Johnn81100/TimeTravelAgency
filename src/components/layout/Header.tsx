@@ -1,9 +1,11 @@
 import { useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useTheme } from '@/hooks/useTheme'
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { theme, toggle } = useTheme()
 
   function openChatbot() {
     window.dispatchEvent(new CustomEvent('open-chatbot'))
@@ -31,6 +33,14 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <button
+            onClick={toggle}
+            className="flex items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
+            aria-label={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'}
+          >
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+
           <Button size="sm" className="hidden md:inline-flex">
             Réserver
           </Button>
